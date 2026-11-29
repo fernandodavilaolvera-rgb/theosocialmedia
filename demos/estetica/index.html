@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alba Studio · Salón de belleza · Página de ejemplo de Theo's</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--carbon:#1f2321;--salvia:#8e9e8a;--salvia2:#dfe5dc;--hueso:#f4f0ea;--champ:#b8925a;--gris:#6a6f6b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;font-weight:400;background:var(--hueso);color:var(--carbon);line-height:1.65}
+a{color:inherit}
+.demo{background:var(--carbon);color:#fff;font-size:.82rem;text-align:center;padding:.5rem 1rem}
+.demo a{color:#e8cfa5;font-weight:500}
+nav{max-width:1150px;margin:0 auto;padding:1.2rem;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:'Italiana',serif;font-size:1.9rem;letter-spacing:.12em;text-decoration:none}
+nav ul{display:flex;gap:1.8rem;list-style:none;font-size:.92rem;letter-spacing:.04em}
+nav ul a{text-decoration:none}
+nav ul a:hover{color:var(--champ)}
+.btn{display:inline-block;background:var(--carbon);color:#fff;text-decoration:none;padding:.85rem 1.7rem;font:inherit;font-weight:500;letter-spacing:.06em;border:0;cursor:pointer;border-radius:2px}
+.btn:hover{background:#333a37}
+.btn.linea{background:transparent;color:var(--carbon);border:1px solid var(--carbon)}
+.hero{max-width:1150px;margin:0 auto;padding:1rem 1.2rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.hero h1{font-family:'Italiana',serif;font-weight:400;font-size:clamp(3rem,7vw,5.4rem);line-height:1;letter-spacing:.01em}
+.hero p{color:var(--gris);max-width:440px;margin:1.2rem 0 1.8rem;font-size:1.08rem}
+.hero .btns{display:flex;gap:.8rem;flex-wrap:wrap}
+.hero .foto{position:relative}
+.hero .foto img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:220px 220px 4px 4px}
+.hero .sello{position:absolute;left:-28px;bottom:40px;background:var(--salvia);color:#fff;width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.82rem;line-height:1.25;letter-spacing:.05em;padding:.8rem}
+section{padding:4.5rem 1.2rem}
+.w{max-width:1150px;margin:0 auto}
+.eti{font-size:.8rem;letter-spacing:.25em;color:var(--champ);font-weight:500}
+h2{font-family:'Italiana',serif;font-weight:400;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.1;margin:.3rem 0 .6rem}
+.lead{color:var(--gris);max-width:560px;margin-bottom:2rem}
+.servicios{background:#fff}
+.cats{display:flex;gap:1.6rem;border-bottom:1px solid #e3ded6;margin-bottom:1.4rem;flex-wrap:wrap}
+.cat{background:none;border:0;font:inherit;padding:.6rem 0;cursor:pointer;color:var(--gris);letter-spacing:.04em;border-bottom:2px solid transparent;margin-bottom:-1px}
+.cat[aria-selected=true]{color:var(--carbon);border-color:var(--champ);font-weight:500}
+.lista{display:grid;grid-template-columns:1fr 1fr;gap:0 3rem}
+.srv{display:flex;justify-content:space-between;gap:1rem;padding:1.1rem 0;border-bottom:1px solid #eee8df}
+.srv h3{font-weight:500;font-size:1.08rem}
+.srv p{color:var(--gris);font-size:.88rem}
+.srv .pr{text-align:right;white-space:nowrap}
+.srv .pr b{display:block;font-weight:600}
+.srv .pr small{color:var(--gris)}
+.equipo{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.pers{background:var(--salvia2);padding:1.6rem;border-radius:4px}
+.pers .ini{width:56px;height:56px;border-radius:50%;background:var(--carbon);color:#e8cfa5;display:flex;align-items:center;justify-content:center;font-family:'Italiana',serif;font-size:1.5rem;margin-bottom:1rem}
+.pers h3{font-weight:500;font-size:1.15rem}
+.pers p{color:var(--gris);font-size:.92rem}
+.galeria{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem}
+.galeria figure{position:relative}
+.galeria img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px;display:block}
+.galeria figcaption{position:absolute;left:.6rem;bottom:.6rem;background:rgba(31,35,33,.75);color:#fff;font-size:.75rem;padding:.2rem .6rem;letter-spacing:.06em}
+.promo{background:var(--salvia);color:#fff}
+.promo .w{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.promo .c{border:1px solid rgba(255,255,255,.45);padding:1.6rem;border-radius:4px}
+.promo h3{font-family:'Italiana',serif;font-weight:400;font-size:1.7rem}
+.promo p{opacity:.92;font-size:.95rem}
+.agenda{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+form{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+label{display:block;font-size:.8rem;letter-spacing:.08em;color:var(--gris);margin-bottom:.3rem}
+input,select{width:100%;padding:.8rem .9rem;border:1px solid #d6d0c6;background:#fff;font:inherit;border-radius:2px}
+input:focus,select:focus{outline:2px solid var(--champ);outline-offset:1px}
+.full{grid-column:1/-1}
+.horas{display:flex;flex-wrap:wrap;gap:.4rem}
+.hora{border:1px solid #d6d0c6;background:#fff;padding:.45rem .8rem;font:inherit;font-size:.9rem;cursor:pointer;border-radius:2px}
+.hora[aria-pressed=true]{background:var(--carbon);color:#fff;border-color:var(--carbon)}
+.info p{margin:.4rem 0;color:var(--gris)}
+.info b{color:var(--carbon);font-weight:500}
+.info table{width:100%;border-collapse:collapse;margin:1rem 0}
+.info td{padding:.45rem 0;border-bottom:1px solid #e3ded6}
+.info td:last-child{text-align:right}
+footer{text-align:center;padding:2rem 1rem 6rem;color:var(--gris);font-size:.85rem}
+.wa{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;border-radius:999px;padding:.8rem 1.2rem;font-weight:600;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:20;display:flex;gap:.5rem;align-items:center}
+.wa svg{width:20px;height:20px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--carbon);color:#fff;padding:.8rem 1.2rem;border-radius:4px;font-size:.9rem;max-width:90vw;display:none;z-index:30}
+@media(max-width:860px){
+ nav ul{display:none}
+ .hero,.agenda{grid-template-columns:1fr;gap:2rem}
+ .hero .foto{order:-1}
+ .hero .sello{left:10px;bottom:10px;width:100px;height:100px;font-size:.72rem}
+ .lista{grid-template-columns:1fr}
+ .equipo,.promo .w{grid-template-columns:1fr}
+ .galeria{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){section{padding:3.2rem 1rem}.logo{font-size:1.35rem;letter-spacing:.08em}nav .btn{padding:.6rem 1rem;font-size:.85rem}form{grid-template-columns:1fr}.wa span{display:none}}
+@page{size:Letter;margin:13mm}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.wa,.toast,.demo,form{display:none!important}section,div{break-inside:auto}.srv,.pers,.galeria figure,.promo .c,tr{break-inside:avoid}h2,h3{break-after:avoid}p,li{orphans:3;widows:3}a[href]:after{content:none}}
+</style>
+</head>
+<body>
+<div class="demo">Página de ejemplo hecha por Theo´s Social Media; el salón es ficticio · <a href="https://wa.me/525513651005?text=Hola%20Scarlett%2C%20vi%20la%20p%C3%A1gina%20de%20ejemplo%20de%20Alba%20Studio%20y%20quiero%20una%20as%C3%AD" target="_blank" rel="noopener">Quiero una así</a></div>
+
+<nav>
+  <a class="logo" href="#">ALBA STUDIO</a>
+  <ul><li><a href="#servicios">Servicios</a></li><li><a href="#equipo">Equipo</a></li><li><a href="#galeria">Trabajos</a></li><li><a href="#agenda">Agenda</a></li></ul>
+  <a class="btn" href="#agenda">Agendar cita</a>
+</nav>
+
+<header class="hero">
+  <div>
+    <div class="eti">SALÓN DE BELLEZA</div>
+    <h1>Tu mejor versión, sin prisas.</h1>
+    <p>Corte, color, uñas y pestañas en un espacio tranquilo; agenda tu cita en un minuto y llega directo a tu silla.</p>
+    <div class="btns"><a class="btn" href="#agenda">Agendar cita</a><a class="btn linea" href="#servicios">Ver servicios y precios</a></div>
+  </div>
+  <div class="foto">
+    <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=900&q=70" alt="Estilista peinando a una clienta con secadora y cepillo">
+    <div class="sello">Productos<br>libres de<br>crueldad animal</div>
+  </div>
+</header>
+
+<section class="servicios" id="servicios"><div class="w">
+  <div class="eti">SERVICIOS</div>
+  <h2>Precios claros, desde el principio</h2>
+  <p class="lead">El precio final puede variar según el largo y la cantidad de cabello; te lo confirmamos antes de empezar.</p>
+  <div class="cats" role="tablist">
+    <button class="cat" role="tab" aria-selected="true" data-c="cabello">Cabello</button>
+    <button class="cat" role="tab" aria-selected="false" data-c="color">Color</button>
+    <button class="cat" role="tab" aria-selected="false" data-c="unas">Uñas</button>
+    <button class="cat" role="tab" aria-selected="false" data-c="pestanas">Pestañas y cejas</button>
+  </div>
+  <div class="lista" id="lista"></div>
+</div></section>
+
+<section id="equipo"><div class="w">
+  <div class="eti">EQUIPO</div>
+  <h2>Manos que saben</h2>
+  <p class="lead">Elige con quién quieres tu cita o déjanos recomendarte según lo que buscas.</p>
+  <div class="equipo">
+    <div class="pers"><div class="ini">M</div><h3>Mariana</h3><p>Colorimetría y balayage; doce años transformando cabellos sin dañarlos.</p></div>
+    <div class="pers"><div class="ini">D</div><h3>Daniela</h3><p>Cortes de precisión y peinados para eventos, bodas y XV años.</p></div>
+    <div class="pers"><div class="ini">S</div><h3>Sofía</h3><p>Uñas en gel, nail art y lifting de pestañas.</p></div>
+  </div>
+</div></section>
+
+<section id="galeria" style="background:#fff"><div class="w">
+  <div class="eti">TRABAJOS</div>
+  <h2>Nuestro trabajo habla</h2>
+  <p class="lead">Una muestra de lo que hacemos cada semana en el salón.</p>
+  <div class="galeria">
+    <figure><img src="https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?auto=format&fit=crop&w=600&q=70" alt="Lavado y tratamiento de cabello"><figcaption>Tratamiento</figcaption></figure>
+    <figure><img src="https://images.unsplash.com/photo-1734111719430-fe4a3973f8af?auto=format&fit=crop&w=600&q=70" alt="Cabello rubio peinado con cepillo redondo"><figcaption>Brushing</figcaption></figure>
+    <figure><img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=600&q=70" alt="Manicure en proceso"><figcaption>Gel</figcaption></figure>
+    <figure><img src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?auto=format&fit=crop&w=600&q=70" alt="Interior del salón con sillas negras y espejos redondos"><figcaption>El salón</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="promo"><div class="w">
+  <div class="c"><h3>Novias y XV años</h3><p>Prueba de peinado y maquillaje, y el día del evento vamos a donde estés.</p></div>
+  <div class="c"><h3>Martes de amigas</h3><p>Dos manicures en gel al precio de uno y medio, todos los martes.</p></div>
+  <div class="c"><h3>Tarjeta de regalo</h3><p>Regala un servicio o un monto; la enviamos por WhatsApp lista para compartir.</p></div>
+</div></section>
+
+<section id="agenda"><div class="w agenda">
+  <div>
+    <div class="eti">AGENDA</div>
+    <h2>Agenda tu cita</h2>
+    <p class="lead">Elige servicio, día y hora; te llevamos a WhatsApp con tu cita lista para enviar y la confirmamos en minutos.</p>
+    <form id="fCita">
+      <div class="full"><label for="s">Servicio</label><select id="s"></select></div>
+      <div><label for="n">Nombre</label><input id="n" required placeholder="Tu nombre"></div>
+      <div><label for="e">Con quién</label><select id="e"><option>Sin preferencia</option><option>Mariana</option><option>Daniela</option><option>Sofía</option></select></div>
+      <div class="full"><label for="d">Día</label><input id="d" type="date" required></div>
+      <div class="full"><label>Hora</label><div class="horas" id="horas"></div></div>
+      <div class="full"><button class="btn" type="submit">Agendar por WhatsApp</button></div>
+    </form>
+  </div>
+  <div class="info">
+    <h2 style="font-size:2.2rem;margin-top:1.4rem">Visítanos</h2>
+    <p><b>Calle de las Flores 45, Col. Ejemplo</b></p>
+    <p>A media cuadra del parque · Estacionamiento frente al salón</p>
+    <table>
+      <tr><td>Lunes a viernes</td><td>10:00 – 20:00</td></tr>
+      <tr><td>Sábado</td><td>9:00 – 18:00</td></tr>
+      <tr><td>Domingo</td><td>Cerrado</td></tr>
+    </table>
+    <a class="btn linea" href="#agenda" onclick="avisar('Aquí se abriría Google Maps con la ubicación del salón');return false">Cómo llegar</a>
+  </div>
+</div></section>
+
+<footer>Alba Studio · Salón de belleza · Página de ejemplo creada por <a href="../../">Theo´s Social Media</a></footer>
+
+<a class="wa" href="#agenda" onclick="avisar('Aquí se abriría el WhatsApp del salón');return false"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg><span>Escríbenos</span></a>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var S={
+ cabello:[['Corte de dama','Lavado, corte y secado','$350','45 min'],['Corte de caballero','Con máquina o tijera','$220','30 min'],['Peinado de evento','Ondas, recogidos o trenzas','$550','60 min'],['Tratamiento de hidratación','Con mascarilla y vapor','$480','40 min']],
+ color:[['Tinte completo','Un solo tono, raíz a puntas','desde $850','2 h'],['Retoque de raíz','Hasta 3 cm de crecimiento','$650','90 min'],['Balayage','Iluminación natural a mano alzada','desde $1,900','3 h'],['Matiz','Corrige tonos amarillos o naranjas','$450','40 min']],
+ unas:[['Manicure en gel','Color liso y limado','$320','60 min'],['Uñas acrílicas','Escultura con diseño básico','$550','90 min'],['Pedicure spa','Exfoliación, masaje y esmalte','$420','60 min'],['Nail art','Por uña, según diseño','desde $25','—']],
+ pestanas:[['Lifting de pestañas','Con tinte incluido','$480','50 min'],['Laminado de cejas','Con diseño y tinte','$420','45 min'],['Diseño de ceja','Con pinza o hilo','$180','20 min'],['Extensiones clásicas','Pelo por pelo','$950','2 h']]
+};
+function pintar(c){document.getElementById('lista').innerHTML=S[c].map(function(x){return '<div class="srv"><div><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div><div class="pr"><b>'+x[2]+'</b><small>'+x[3]+'</small></div></div>'}).join('')}
+document.querySelectorAll('.cat').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.cat').forEach(function(o){o.setAttribute('aria-selected','false')});b.setAttribute('aria-selected','true');pintar(b.dataset.c)})});
+pintar('cabello');
+var sel=document.getElementById('s');Object.keys(S).forEach(function(k){S[k].forEach(function(x){var o=document.createElement('option');o.textContent=x[0];sel.appendChild(o)})});
+var hs=['10:00','11:00','12:00','13:00','16:00','17:00','18:00','19:00'],hora='';
+document.getElementById('horas').innerHTML=hs.map(function(h){return '<button type="button" class="hora" aria-pressed="false">'+h+'</button>'}).join('');
+document.querySelectorAll('.hora').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.hora').forEach(function(o){o.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');hora=b.textContent})});
+var tm;function avisar(t){var e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(tm);tm=setTimeout(function(){e.style.display='none'},3400)}
+document.getElementById('fCita').addEventListener('submit',function(e){e.preventDefault();if(!hora){avisar('Elige una hora');return}var g=function(i){return document.getElementById(i).value};avisar('Listo: aquí se abriría WhatsApp con "Hola, quiero agendar '+g('s')+' el '+g('d')+' a las '+hora+' con '+g('e')+', a nombre de '+g('n')+'"')});
+document.getElementById('d').min=new Date().toISOString().slice(0,10);
+</script>
+</body>
+</html>

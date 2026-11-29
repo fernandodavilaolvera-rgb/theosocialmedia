@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casa Olivo · Trattoria · Página de ejemplo de Theo's</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--tomate:#9e2a2b;--albahaca:#2f4a32;--papel:#fffdf8;--harina:#f4efe4;--tinta:#1d1a17;--gris:#6b645b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Work Sans',sans-serif;background:var(--papel);color:var(--tinta);line-height:1.6}
+a{color:inherit}
+.demo{background:var(--tinta);color:#fff;font-size:.82rem;text-align:center;padding:.5rem 1rem}
+.demo a{color:#f3cdc6;font-weight:600}
+nav{position:sticky;top:0;z-index:10;background:rgba(255,253,248,.95);backdrop-filter:blur(6px);border-bottom:1px solid #e8e0d2}
+nav .in{max-width:1100px;margin:0 auto;padding:.8rem 1.2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{font-family:'DM Serif Display',serif;font-size:1.6rem;color:var(--tomate);text-decoration:none}
+.logo i{color:var(--albahaca)}
+nav ul{display:flex;gap:1.4rem;list-style:none;font-size:.92rem;font-weight:500}
+nav ul a{text-decoration:none}
+nav ul a:hover{color:var(--tomate)}
+.cta{background:var(--tomate);color:#fff;text-decoration:none;border-radius:999px;padding:.55rem 1.2rem;font-weight:600;font-size:.9rem;white-space:nowrap}
+.hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;color:#fff;background:#3b2a20 url('https://images.unsplash.com/photo-1722587965667-80edfe0fe388?auto=format&fit=crop&w=1800&q=70') center/cover}
+.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 20%,rgba(20,12,8,.78))}
+.hero .in{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:3rem 1.2rem 4rem;width:100%}
+.hero small{letter-spacing:.2em;font-size:.8rem;font-weight:600;opacity:.9}
+.hero h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(3rem,9vw,6.5rem);line-height:.95;margin:.4rem 0 .8rem}
+.hero h1 em{color:#f0c9a8}
+.hero p{max-width:520px;font-size:1.1rem;opacity:.95}
+.hero .btns{display:flex;gap:.8rem;margin-top:1.6rem;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--tomate);color:#fff;text-decoration:none;border-radius:999px;padding:.85rem 1.6rem;font-weight:600;border:0;cursor:pointer;font:inherit;font-weight:600}
+.btn.claro{background:#fff;color:var(--tinta)}
+.franja{background:var(--albahaca);color:#fff}
+.franja .in{max-width:1100px;margin:0 auto;padding:1rem 1.2rem;display:flex;gap:2rem;flex-wrap:wrap;justify-content:space-between;font-size:.92rem}
+.franja b{color:#f0c9a8;font-weight:600}
+section{padding:4.5rem 1.2rem}
+.w{max-width:1100px;margin:0 auto}
+h2{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.05;color:var(--tomate)}
+.lead{color:var(--gris);max-width:560px;margin:.6rem 0 2rem}
+.historia{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center}
+.historia img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.historia p{margin:.8rem 0;color:#3a342e}
+.firma{font-family:'DM Serif Display',serif;font-style:italic;font-size:1.4rem;color:var(--albahaca)}
+.menu{background:var(--harina)}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.tab{border:1.5px solid var(--tinta);background:transparent;border-radius:999px;padding:.45rem 1.1rem;font:inherit;font-weight:600;cursor:pointer;font-size:.9rem}
+.tab[aria-selected=true]{background:var(--tinta);color:#fff}
+.platos{display:grid;grid-template-columns:1fr 1fr;gap:.2rem 3rem}
+.plato{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px dashed #cdbfa8}
+.plato div{flex:1}
+.plato h3{font-family:'DM Serif Display',serif;font-weight:400;font-size:1.3rem}
+.plato p{color:var(--gris);font-size:.9rem}
+.plato .p{font-weight:700;color:var(--tomate);white-space:nowrap}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;color:var(--albahaca);border:1px solid var(--albahaca);border-radius:4px;padding:0 .35rem;margin-left:.4rem;vertical-align:middle}
+.qr{display:flex;gap:1rem;align-items:center;margin-top:2rem;background:#fff;border-radius:8px;padding:1rem 1.2rem;max-width:520px}
+.qr .cod{width:64px;height:64px;background:repeating-linear-gradient(90deg,var(--tinta) 0 4px,transparent 4px 8px),repeating-linear-gradient(0deg,var(--tinta) 0 4px,transparent 4px 9px);background-blend-mode:multiply;border:4px solid var(--tinta);flex-shrink:0;opacity:.85}
+.qr p{font-size:.88rem;color:var(--gris)}
+.galeria{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:240px 240px;gap:.6rem}
+.galeria img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+.galeria img:first-child{grid-row:span 2}
+.reserva{background:var(--tinta);color:#fff}
+.reserva h2{color:#f0c9a8}
+.reserva .lead{color:#cfc6ba}
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+form{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+label{font-size:.82rem;font-weight:600;color:#cfc6ba;display:block;margin-bottom:.3rem}
+input,select,textarea{width:100%;padding:.75rem .9rem;border-radius:6px;border:1px solid #4a433b;background:#2a2521;color:#fff;font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid #f0c9a8;outline-offset:1px}
+.full{grid-column:1/-1}
+.datos p{margin:.5rem 0;color:#e7dfd4}
+.datos b{color:#fff}
+.horario{width:100%;border-collapse:collapse;margin-top:1rem}
+.horario td{padding:.45rem 0;border-bottom:1px solid #3a342e;color:#e7dfd4}
+.horario td:last-child{text-align:right}
+footer{text-align:center;padding:2rem 1rem 6rem;color:var(--gris);font-size:.85rem}
+.wa{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;border-radius:999px;padding:.8rem 1.2rem;font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:20;display:flex;gap:.5rem;align-items:center}
+.wa svg{width:20px;height:20px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--albahaca);color:#fff;padding:.8rem 1.2rem;border-radius:8px;font-size:.9rem;max-width:90vw;display:none;z-index:30}
+@media(max-width:820px){
+ nav ul{display:none}
+ .historia,.res-grid{grid-template-columns:1fr;gap:2rem}
+ .platos{grid-template-columns:1fr}
+ .galeria{grid-template-columns:1fr 1fr;grid-template-rows:200px 160px 160px}
+ .galeria img:first-child{grid-column:span 2;grid-row:auto}
+}
+@media(max-width:600px){
+ section{padding:3.2rem 1rem}
+ form{grid-template-columns:1fr}
+ .hero{min-height:70vh}
+ .franja .in{gap:.4rem;flex-direction:column}
+ .wa span{display:none}
+}
+@page{size:Letter;margin:13mm}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}nav,.wa,.toast,.demo,form{display:none!important}section,div{break-inside:auto}.plato,.galeria img,tr{break-inside:avoid}h2,h3{break-after:avoid}p,li{orphans:3;widows:3}a[href]:after{content:none}}
+</style>
+</head>
+<body>
+<div class="demo">Página de ejemplo hecha por Theo´s Social Media; el restaurante es ficticio · <a href="https://wa.me/525513651005?text=Hola%20Scarlett%2C%20vi%20la%20p%C3%A1gina%20de%20ejemplo%20de%20Casa%20Olivo%20y%20quiero%20una%20as%C3%AD" target="_blank" rel="noopener">Quiero una así</a></div>
+
+<nav><div class="in">
+  <a class="logo" href="#">Casa <i>Olivo</i></a>
+  <ul><li><a href="#historia">Nosotros</a></li><li><a href="#menu">Menú</a></li><li><a href="#galeria">Galería</a></li><li><a href="#reservar">Ubicación</a></li></ul>
+  <a class="cta" href="#reservar">Reservar mesa</a>
+</div></nav>
+
+<header class="hero"><div class="in">
+  <small>TRATTORIA · DESDE 2009</small>
+  <h1>Pasta hecha<br>a mano, <em>todos<br>los días.</em></h1>
+  <p>Cocina italiana de casa en el corazón de la colonia; recetas de la nonna, horno de leña y una mesa que siempre tiene lugar para uno más.</p>
+  <div class="btns"><a class="btn" href="#reservar">Reservar mesa</a><a class="btn claro" href="#menu">Ver el menú</a></div>
+</div></header>
+
+<div class="franja"><div class="in">
+  <span><b>Hoy</b> abierto de 13:00 a 23:00</span>
+  <span><b>Dónde</b> Av. de los Olivos 120, Col. Ejemplo</span>
+  <span><b>Para llevar</b> pide por WhatsApp o en tu app favorita</span>
+</div></div>
+
+<section id="historia"><div class="w historia">
+  <div>
+    <h2>Una mesa italiana, en tu colonia</h2>
+    <p>Casa Olivo nació en la cocina de una familia que extrañaba los domingos largos en la mesa; empezamos con seis mesas y una receta de lasaña, y hoy seguimos amasando la pasta cada mañana.</p>
+    <p>Usamos jitomate de temporada, quesos de productores locales y aceite de oliva que traemos directo; nada de prisas, nada de atajos.</p>
+    <p class="firma">— La familia Olivo</p>
+  </div>
+  <img src="https://images.unsplash.com/photo-1692640911594-124bf205dc78?auto=format&fit=crop&w=900&q=70" alt="Chef preparando un platillo en la cocina">
+</div></section>
+
+<section class="menu" id="menu"><div class="w">
+  <h2>El menú</h2>
+  <p class="lead">Los precios incluyen IVA; pregúntanos por el platillo del día.</p>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-t="antipasti">Antipasti</button>
+    <button class="tab" role="tab" aria-selected="false" data-t="pastas">Pastas</button>
+    <button class="tab" role="tab" aria-selected="false" data-t="pizzas">Pizzas</button>
+    <button class="tab" role="tab" aria-selected="false" data-t="postres">Postres</button>
+  </div>
+  <div class="platos" id="platos"></div>
+  <div class="qr"><div class="cod" aria-hidden="true"></div><p><b>Menú con código QR en cada mesa.</b> Cuando cambia un precio o un platillo, se actualiza aquí al instante y no hay que reimprimir cartas.</p></div>
+</div></section>
+
+<section id="galeria"><div class="w">
+  <h2>Así se ve Casa Olivo</h2>
+  <p class="lead">Platillos, mesas y la cocina abierta donde todo sucede.</p>
+  <div class="galeria">
+    <img src="https://images.unsplash.com/photo-1778694277039-5cbf0b9a1fcf?auto=format&fit=crop&w=1000&q=70" alt="Comensales en una cena a la luz de las velas">
+    <img src="https://images.unsplash.com/photo-1734356959885-54fe2e99c1cd?auto=format&fit=crop&w=600&q=70" alt="Pasta servida con tenedor">
+    <img src="https://images.unsplash.com/photo-1653551532342-1cae4bbb2296?auto=format&fit=crop&w=600&q=70" alt="Pasta con almejas">
+    <img src="https://images.unsplash.com/photo-1756395251890-30b816a6e6e4?auto=format&fit=crop&w=600&q=70" alt="Plato de pasta sobre mármol">
+    <img src="https://images.unsplash.com/photo-1533777857889-4be7c70b33f7?auto=format&fit=crop&w=600&q=70" alt="Clienta disfrutando su comida">
+  </div>
+</div></section>
+
+<section class="reserva" id="reservar"><div class="w res-grid">
+  <div>
+    <h2>Reserva tu mesa</h2>
+    <p class="lead">Llena los datos y te llevamos directo a WhatsApp con tu reservación lista para enviar; te confirmamos en minutos.</p>
+    <form id="fRes">
+      <div><label for="n">Nombre</label><input id="n" required placeholder="Tu nombre"></div>
+      <div><label for="p">Personas</label><select id="p"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7 o más</option></select></div>
+      <div><label for="d">Día</label><input id="d" type="date" required></div>
+      <div><label for="h">Hora</label><select id="h"><option>14:00</option><option>15:00</option><option>16:00</option><option>19:00</option><option>20:00</option><option>21:00</option></select></div>
+      <div class="full"><label for="c">Comentarios</label><textarea id="c" rows="2" placeholder="Cumpleaños, silla para bebé, terraza…"></textarea></div>
+      <div class="full"><button class="btn" type="submit">Reservar por WhatsApp</button></div>
+    </form>
+  </div>
+  <div class="datos">
+    <h2 style="font-size:2rem">Visítanos</h2>
+    <p><b>Av. de los Olivos 120, Col. Ejemplo</b></p>
+    <p>Estacionamiento en la esquina · Terraza pet friendly</p>
+    <table class="horario">
+      <tr><td>Lunes</td><td>Cerrado</td></tr>
+      <tr><td>Martes a jueves</td><td>13:00 – 22:00</td></tr>
+      <tr><td>Viernes y sábado</td><td>13:00 – 23:30</td></tr>
+      <tr><td>Domingo</td><td>13:00 – 19:00</td></tr>
+    </table>
+    <p style="margin-top:1.2rem"><a class="btn claro" href="#reservar" onclick="avisar('Aquí se abriría Google Maps con la ubicación del restaurante');return false">Cómo llegar</a></p>
+  </div>
+</div></section>
+
+<footer>Casa Olivo · Trattoria · Página de ejemplo creada por <a href="../../">Theo´s Social Media</a></footer>
+
+<a class="wa" href="#reservar" onclick="avisar('Aquí se abriría el WhatsApp del restaurante');return false"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg><span>Escríbenos</span></a>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var MENU={
+ antipasti:[['Bruschetta clásica','Pan de masa madre, jitomate, albahaca y aceite de oliva',145,'V'],['Burrata','Con jitomates rostizados y pesto de la casa',230,'V'],['Carpaccio de res','Arúgula, parmesano y alcaparras',210,''],['Calamares fritos','Con alioli de limón',195,'']],
+ pastas:[['Lasaña de la nonna','Ragú de res cocinado seis horas y bechamel',215,''],['Fettuccine Alfredo','Mantequilla, parmesano y pimienta negra',185,'V'],['Pappardelle al funghi','Mezcla de hongos y trufa',245,'V'],['Linguine alle vongole','Almejas, ajo, vino blanco y perejil',265,'']],
+ pizzas:[['Margarita','Jitomate San Marzano, mozzarella y albahaca',170,'V'],['Diavola','Salami picante y aceite de chile',210,''],['Cuatro quesos','Mozzarella, gorgonzola, parmesano y provolone',225,'V'],['Prosciutto e rúcula','Jamón serrano, arúgula y parmesano',245,'']],
+ postres:[['Tiramisú','La receta de siempre, con café de olla',125,'V'],['Panna cotta','Con frutos rojos',110,'V'],['Cannoli','Rellenos de ricota y pistache',120,'V'],['Affogato','Helado de vainilla con espresso',95,'V']]
+};
+function pintar(t){document.getElementById('platos').innerHTML=MENU[t].map(function(x){return '<div class="plato"><div><h3>'+x[0]+(x[3]?'<span class="tag">Vegetariano</span>':'')+'</h3><p>'+x[1]+'</p></div><span class="p">$'+x[2]+'</span></div>'}).join('')}
+document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.tab').forEach(function(o){o.setAttribute('aria-selected','false')});b.setAttribute('aria-selected','true');pintar(b.dataset.t)})});
+pintar('antipasti');
+var tm;function avisar(t){var e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(tm);tm=setTimeout(function(){e.style.display='none'},3200)}
+document.getElementById('fRes').addEventListener('submit',function(e){e.preventDefault();var g=function(i){return document.getElementById(i).value};avisar('Listo: aquí se abriría WhatsApp con "Hola, quiero reservar para '+g('p')+' personas el '+g('d')+' a las '+g('h')+' a nombre de '+g('n')+'"')});
+document.getElementById('d').min=new Date().toISOString().slice(0,10);
+</script>
+</body>
+</html>
